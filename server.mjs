@@ -170,7 +170,11 @@ async function readBody(req) {
 const server = createServer(async (req, res) => {
   try {
     const host = req.headers.host || `localhost:${PORT}`;
-    const url = new URL(req.url || "/", `http://${host}`);
+    // Railway and other proxies end HTTPS and send the request over HTTP.
+    // Keep the public scheme so same-origin checks compare the real origin.
+    const protoHeader = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim();
+    const proto = protoHeader === "https" || protoHeader === "http" ? protoHeader : "http";
+    const url = new URL(req.url || "/", `${proto}://${host}`);
     if (!url.pathname.startsWith("/api/")) {
       await serveStatic(req, res, url.pathname);
       return;
