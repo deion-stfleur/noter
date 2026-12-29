@@ -1,0 +1,347 @@
+/* ---------- Secret dashboard ---------- */
+
+.dash {
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.dash-top {
+  width: min(1000px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dash-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.dash-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.dash-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dash-top-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dash-main {
+  width: min(1000px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.dash-head h1 {
+  margin: 10px 0 8px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.dash-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.dash-lede {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Password gate */
+
+.dash-card {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 24px 48px -34px rgba(var(--shade), 0.45);
+}
+
+.dash-gate {
+  width: min(460px, 100%);
+  margin: 40px auto 0;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+}
+
+.dash-gate h1 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.dash-gate p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.dash-gate .btn {
+  margin-top: 4px;
+}
+
+.dash-label {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.dash-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.dash-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+}
+
+.dash-hint {
+  font-size: 12.5px !important;
+  color: var(--ink-3) !important;
+}
+
+.dash-err {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #c2552f 10%, transparent);
+  border: 1.5px solid color-mix(in srgb, #c2552f 26%, transparent);
+  color: #8f2f10;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+html[data-theme="dark"] .dash-err {
+  color: #ffb59c;
+}
+
+.dash-spin {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  align-self: center;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: dashSpin 0.8s linear infinite;
+}
+
+@keyframes dashSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Totals */
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dash-stat {
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-stat span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.dash-stat strong {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Lists */
+
+.dash-section {
+  margin-top: 30px;
+}
+
+.dash-section h2 {
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+}
+
+.dash-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dash-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.dash-title:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dash-meta {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.dash-votes {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-vote {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+}
+
+.dash-vote.yes {
+  background: color-mix(in srgb, #2f9e6e 16%, transparent);
+  border-color: color-mix(in srgb, #2f9e6e 35%, transparent);
+}
+
+.dash-vote.no {
+  background: color-mix(in srgb, #c2552f 12%, transparent);
+  border-color: color-mix(in srgb, #c2552f 30%, transparent);
+}
+
+.dash-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .dash-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-gate {
+    margin-top: 20px;
+  }
+
+  .dash-row {
+    flex-wrap: wrap;
+    padding: 12px 13px;
+  }
+
+  .dash-votes {
+    margin-left: auto;
+  }
+}
